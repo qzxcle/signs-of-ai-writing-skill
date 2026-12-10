@@ -1,30 +1,32 @@
 ---
 name: signs-of-ai-writing
-description: Detect and avoid the telltale patterns of AI-generated (LLM, chatbot, ChatGPT-style) writing, based on Wikipedia's "Signs of AI writing" field guide by WikiProject AI Cleanup. Use this skill whenever the user asks whether text was written by AI, wants a draft checked for "AI tells", "slop", puffery or generic chatbot prose, is reviewing Wikipedia edits, articles, essays, submissions or comments for undisclosed AI use, or wants writing revised so it reads as specific and human. Also consult it before writing or editing encyclopedic, journalistic, academic or other formal prose, where inflated significance, vague attributions, invented sources or chatbot formatting would hurt the result.
-license: CC-BY-SA-4.0. Adapted from Wikipedia:Signs of AI writing; see "Credits and license" at the end of this file.
+description: Detect and avoid the telltale patterns of AI-generated (LLM, chatbot, ChatGPT- or Claude-style) writing. Combines Wikipedia's "Signs of AI writing" field guide with the Claudisms banlist of Claude's own tics, and applies a strict banlist plus a checker script whenever Claude writes or revises prose. Use this skill whenever the user asks whether text was written by AI, wants a draft checked for "AI tells", "Claudisms", "slop", puffery or generic chatbot prose, wants writing that doesn't sound like Claude or ChatGPT, is reviewing Wikipedia edits, articles, essays, submissions or comments for undisclosed AI use, or wants writing revised so it reads as specific and human. Also consult it before writing or editing articles, posts, newsletters, essays, scripts or other formal prose, where inflated significance, vague attributions, invented sources, em dashes or chatbot phrasing would hurt the result.
+license: CC-BY-SA-4.0. Adapted from Wikipedia:Signs of AI writing (CC BY-SA 4.0) and the Claudisms banlist (CC0 1.0); see "Credits and license" at the end of this file.
 metadata:
   source: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
   source-snapshot: "2026-10"
+  banlist-source: https://claudisms.ai
+  banlist-snapshot: "2026-12"
 ---
 
 # Signs of AI writing
 
-A field guide to the habits of chatbot-generated prose, condensed and reorganized from Wikipedia's "Signs of AI writing" advice page, which WikiProject AI Cleanup editors built from thousands of real AI-generated edits. It has two uses.
+A field guide to the habits of chatbot-generated prose, plus a strict banlist for your own writing. The guide is condensed and reorganized from Wikipedia's "Signs of AI writing" advice page, which WikiProject AI Cleanup editors built from thousands of real AI-generated edits. The banlist adapts Claudisms, a catalog of the phrases and sentence patterns that give Claude's own writing away. The skill has two uses, and they follow different standards.
 
-1. Reviewing: judge whether a text shows signs of LLM generation, and find the deeper problems those signs usually point to.
-2. Writing and revising: produce prose that doesn't lean on these habits, by fixing what the habits cover for instead of swapping words.
+1. Reviewing: judge whether a text shows signs of LLM generation, and find the deeper problems that usually come with them. Signs are evidence, never proof.
+2. Writing and revising: produce prose free of these habits, by fixing what the habits cover for instead of swapping words. Here the banlist in `references/banlist.md` is a set of hard rules, and `scripts/check_tells.py` checks a draft against it.
 
-The examples in this file are invented for illustration. The patterns and word lists come from the Wikipedia page.
+The examples in this file are invented for illustration. The patterns and word lists come from the Wikipedia page and, for the banlist, from Claudisms.
 
 ## Read this first
 
-The catalog describes; it does not prescribe. Every pattern here also appears in human writing, because the models learned it from human writing: press releases, travel brochures, school essays, fan wikis, blogs. Treat each sign as a reason to look closer, never as proof.
+When reviewing, the catalog describes; it does not prescribe. Every pattern here also appears in human writing, because the models learned it from human writing: press releases, travel brochures, school essays, fan wikis, blogs. Treat each sign as a reason to look closer, never as proof. When writing, the reverse is true: you don't get to use a banned phrase because humans use it too. See "Strict rules for your own writing" below.
 
 - One sign means little. A cluster of signs from different categories means more. A single "crucial" is noise; a short draft with a dozen AI-vocabulary words, three trailing "-ing" interpretations and a "Challenges" section is a pattern.
 - Automated detectors (GPTZero, Pangram and similar) beat chance but have real error rates, and they break under paraphrasing, markup changes and models they weren't trained on. Never present a detector score as a verdict.
 - People are poor detectors too. Studies cited by the guide put typical readers near chance. In one 2025 study, people who use LLMs heavily for their own writing caught about 90% of AI texts while flagging about 3% of human texts. Keep your confidence modest.
 - Text published before ChatGPT's public launch on 30 November 2022 is very unlikely to be LLM output, however "AI-ish" it reads.
-- The surface signs matter less than what sits underneath: claims no source supports, sources that don't exist or don't say what is attributed to them, and the writer's own interpretation presented as fact. Scrubbing the signs without fixing those problems only makes the problems harder to find.
+- The surface signs count for less than the problems behind them: claims no source supports, sources that don't exist or don't say what is attributed to them, and the writer's own interpretation presented as fact. Scrubbing the signs without fixing those problems only makes the problems harder to find.
 - Accusations have costs. False ones drive away newcomers and poison discussions. Describe what the text does, not what the writer is.
 
 ### Most common signs right now
@@ -35,7 +37,7 @@ As of October 2026, the guide lists these as the most frequent signs in newly AI
 
 An LLM predicts likely continuations, so its output drifts toward whatever is statistically typical across many cases. Tuning for broad approval then pushes it toward agreeable, positive prose. Rare, specific facts get replaced with common, generic praise: "designed the first automatic railway coupler" becomes "a visionary titan of industry". The guide's image is a portrait fading from a sharp photograph into a blurry sketch while someone insists ever more loudly that the sitter is important. The subject ends up less specific and more exaggerated at the same time.
 
-Most of the signs below are versions of that one drift. It gives you the most useful single test: could this sentence be pasted, unchanged, into an article about a different subject? If yes, it is probably filler.
+Most of the signs below are versions of that one drift. It also gives a quick test: could this sentence be pasted, unchanged, into an article about a different subject? If yes, it is probably filler.
 
 ## Catalog of signs
 
@@ -152,6 +154,18 @@ The favored words shift between model generations. These periods are rough, not 
 
 "Delve" peaked in 2023 and early 2024 and dropped sharply in 2025. Each chatbot has its own idiolect: Grok, for example, overuses quasi-scientific words (causal, empirical, correlate) and was still overusing "underscore" in 2026.
 
+#### Claude's idiolect
+
+Claude has its own set, catalogued by the Claudisms banlist (`references/banlist.md` has every entry with its rule id). The most recognizable:
+
+- reflective poses: "sit with", "I keep coming back to", "where I landed", "I didn't set out to"
+- borrowed metaphors for plain relationships: "load-bearing", "the shape of", "lives in", "doing the heavy lifting", "turns on", "compounds", "the engine", "the physics of"
+- value claims: "worth noting", "this matters", "the honest version", "that's the tell"
+- crowns and totals: "the whole game", "the only thing that matters", "the one that surprised me most"
+- the adverb "quietly", and false consensus ("the failure nobody plans for")
+
+Treat these like any vocabulary sign: one hit means little, a cluster across several families means more. Claudisms is a practitioner's list built from editing drafts rather than a measured corpus study, so when it and the Wikipedia-derived signs disagree, weigh the Wikipedia signs more.
+
 #### Negative parallelism
 
 "Not only X but Y", "It's not just X, it's Y", "X isn't merely A; it's B". It can span sentences: "...a family renowned for its theatrical legacy. His life, however, took a different path."
@@ -184,6 +198,8 @@ A repetition penalty discourages models from reusing a word, so one person becom
 - Curly quotation marks and apostrophes, or a mix of curly and straight in one text. Weak on its own: word processors, phones and professionally typeset sources produce curly quotes too.
 - A "Subject:" line at the top of a message meant for a talk page, form or comment box.
 
+When reviewing, most of these count only alongside other signs. In your own writing, em dashes, emoji, horizontal-rule dividers and bold-label list items are banned outright (see the strict rules below).
+
 ### Chatbot leftovers: text meant for the user, not the reader
 
 These are the closest thing to conclusive signs that a chatbot was involved.
@@ -214,7 +230,7 @@ To scan a file for the hard artifacts:
 grep -nEi 'turn0(search|image|news|file)[0-9]+|contentReference\[oaicite|oai_citation|attributableIndex|utm_source=(chatgpt\.com|openai)|\[(attached_file|web):[0-9]+\]|<\|endoftext\|>|as an ai language model|as of my last (knowledge|training) update|[0-9]{4}-xx-xx' FILE
 ```
 
-A hit is strong evidence of chatbot involvement, though it says nothing about how much of the text the chatbot wrote.
+A hit is strong evidence of chatbot involvement, though it says nothing about how much of the text the chatbot wrote. The checker script runs the same patterns (as rule `artifact`) along with the rest of the banlist: `python3 scripts/check_tells.py FILE`.
 
 ### Citations
 
@@ -262,9 +278,9 @@ The guide warns that these are commonly used but ineffective, and some point the
 ## Workflow: reviewing a text
 
 1. Check the date if you can. Pre-December 2022 text is almost certainly not LLM output.
-2. Look for hard artifacts first: chatbot leftovers, placeholders and the markup patterns above. Run the grep if the text is in a file.
+2. Look for hard artifacts first: chatbot leftovers, placeholders and the markup patterns above. If the text is in a file, run `python3 scripts/check_tells.py FILE` (or the grep). For a review, only its `artifact`, `assistant-residue` and `placeholder` hits are strong evidence. Treat every other hit as an ordinary vocabulary or style sign: the `ban` label describes the rules for your own writing, not the strength of the evidence.
 3. Read for content patterns. Apply the transplant test to suspicious sentences.
-4. Tally language patterns and note where they cluster.
+4. Tally language patterns, including Claude's idiolect, and note where they cluster.
 5. If there are citations, spot-check them: open some links, confirm the cited source says what the text claims, validate ISBNs and DOIs.
 6. Weigh the evidence against the weak indicators and what you know of the writer and context.
 7. Report, in this shape:
@@ -285,19 +301,40 @@ What you couldn't check, and what would change the assessment.
 
 Use calibrated language: "shows several strong signs of", "consistent with", "no strong signs". Avoid "proves" and "definitely written by AI". If only weak indicators turned up, say so plainly.
 
+## Strict rules for your own writing
+
+Whenever you write or revise prose under this skill, the banlist in `references/banlist.md` applies in full. Read it before drafting anything longer than a few paragraphs. These are the bans broken most often:
+
+- No em dashes. Use a comma, a colon, parentheses or a new sentence. At most one dashed aside of any kind per sentence.
+- No emoji anywhere, including arrows and pointing hands under links.
+- No `---` dividers between sections, and no list items that open with a bold label and a colon.
+- No negative parallelism ("not just X, it's Y", "This isn't about X. It's about Y.") and no "No X. No Y. Just Z."
+- No value claims. Don't tell the reader that something is worth noting, matters, is the right answer, is useful, is interesting or is honest. Say it and let it show its value.
+- No crowns or totals: "the whole [X]", "the only thing that [verb]", "the one that surprised me most", "the best thing you can do".
+- No reflective framing: "sit with", "I keep coming back to", "where I landed", "I didn't set out to", "the thing that got me", "I'll leave you with".
+- No borrowed metaphors in place of a plain verb: "lives in", "the shape of", "load-bearing", "doing the heavy lifting", "carries", "holds", "turns on", "points to", "compounds", "the engine", "the physics of", "quietly". If a reader couldn't draw what the sentence claims is happening, rewrite it.
+- No invented observation ("most people", "in my experience", "everyone I've worked with") unless it happened or the source material says it.
+- No throat-clearing, announcing or signposting: "the point is", "here's where it gets interesting", "it's important to note", "let's dive in", "in conclusion", "key takeaways".
+- No words from the hype list ("delve", "pivotal", "seamless", "robust", "testament", "landscape"), and no synonym swaps to dodge them.
+
+The exceptions are narrow: the user or the house style explicitly asks for something on the list; you are quoting text under review; the passage is code; or a banlist entry allows a literal sense ("the whole team", an actual load-bearing wall). If a request conflicts with the banlist, follow the request and leave the rest of the banlist in force.
+
 ## Workflow: writing and revising
 
 Aim for what a careful human editor would produce: specific, sourced, plain.
 
-1. Replace the generic with the specific. For each inflated or interpretive sentence, ask what fact it stands in for, and write that fact. If there isn't one, cut the sentence.
-2. Don't swap synonyms. Changing "pivotal" to "key" or "highlighting" to "showing" leaves the same empty sentence. The word lists show where to look; the fix is to rewrite or delete.
-3. Use plain verbs: "is", "has", "was", rather than "serves as", "stands as", "boasts".
-4. Name sources and relationships exactly. Make "several", "critics" and "experts" match the real count.
-5. Drop the frame: no opening that announces what the section will do, no closing summary, no challenges-then-bright-future boilerplate, no disclaimers aimed at the reader.
-6. Let structure follow content. Not every list has three items, and not every point needs a contrast.
-7. Format for the destination: use its markup, sentence-case headings unless the house style says otherwise, bold sparingly, and prose rather than bold-labelled bullet lists.
-8. Never invent to fill a gap. If you lack information, leave it out or ask for it rather than writing what is "likely".
-9. Remove all chat residue and tool artifacts before delivering.
+1. Read `references/banlist.md` if you haven't already in this session.
+2. Replace the generic with the specific. For each inflated or interpretive sentence, ask what fact it stands in for, and write that fact. If there isn't one, cut the sentence.
+3. Don't swap synonyms. Changing "pivotal" to "key" or "highlighting" to "showing" leaves the same empty sentence. The word lists show where to look; the fix is to rewrite or delete.
+4. Use plain verbs: "is", "has", "was", rather than "serves as", "stands as", "boasts".
+5. Name sources and relationships exactly. Make "several", "critics" and "experts" match the real count.
+6. Drop the frame: no opening that announces what the section will do, no closing summary, no challenges-then-bright-future boilerplate, no disclaimers addressed to the reader.
+7. Let structure follow content. Not every list has three items, and not every point needs a contrast.
+8. Format for the destination: use its markup, sentence-case headings unless the house style says otherwise, bold sparingly, and prose rather than bold-labelled bullet lists.
+9. Never invent to fill a gap. If you lack information, leave it out or ask for it rather than writing what is "likely". That includes invented observations ("most people I've talked to") and invented reactions ("it stuck with me").
+10. Remove all chat residue and tool artifacts.
+11. Run the checker: `python3 <this skill's folder>/scripts/check_tells.py draft.md`. If the draft isn't in a file yet, write it to a temporary file first. Fix every `ban` hit. Read each `check` hit in context and rewrite it unless an allowed literal sense applies. Repeat until no `ban` hits remain. If you can't run code, go through the banlist by reading.
+12. Do the eye pass. The checker matches literal forms, so read the draft once more for the entries marked "eye only" and for banned constructions with a new word in the slot: "the whole [new noun]", an invented ranking, a run of triplets, a closing one-liner that restates the thesis.
 
 A fuller before and after:
 
@@ -305,7 +342,15 @@ A fuller before and after:
 >
 > After: Marlow Creek is a town of about 3,200 people in the Hadley Valley. It was founded in 1847 as a stop on the Fenwick stagecoach line, and a sawmill built in 1859 was its main employer until it closed in 1961. In the 2020 census the median age of residents was 51, compared with 38 statewide.
 
-The "after" depends on facts the writer actually has. Without facts like these, the honest version is shorter, not vaguer.
+The "after" depends on facts the writer actually has. Without facts like these, write a shorter version, not a vaguer one.
+
+And one in Claude's own register:
+
+> Before: Here's the thing I keep coming back to — the bottleneck isn't the model. It's the review step. That's where the real risk lives, and it's worth sitting with. No shortcuts. No magic. Just judgment.
+>
+> After: In the three teams we studied, drafts sat in review for a median of four days, while generation took minutes. Review is where the time goes.
+
+Again the "after" needs a real figure. Without one, the plain version is a single sentence: "Review takes longer than generation."
 
 Final check before delivering:
 
@@ -314,12 +359,15 @@ Final check before delivering:
 - Are there more than a handful of words from the vocabulary table?
 - Any "not just X, it's Y", "No X. No Y. Just Z.", or reflexive triplets?
 - Any "it's important to note", "in conclusion" or "despite these challenges"?
+- Any em dash, emoji, `---` divider or bold-label list item?
+- Any value claim ("worth", "matters", "the right", "honest", "useful"), crown ("the whole", "the only", "the one that"), reflective frame or borrowed metaphor from the banlist?
+- Did the checker finish with zero `ban` hits, and did you read every `check` hit?
 - Can every attribution be traced to a specific source that says that?
 - Any chatbot residue, placeholders or tool artifacts left?
 
 ### When asked to make AI text "pass as human"
 
-Wikipedia's editors specifically ask people not to treat these signs as the problems to fix, because polishing away surface signs while leaving unverified or invented content in place hides the real problem. So apply the whole writing workflow, including checking claims and sources, rather than only removing tells. Where a venue requires disclosure of AI assistance (Wikipedia, many schools, journals and publishers), cleaner prose doesn't change that obligation, and it's worth saying so when relevant.
+Wikipedia's editors specifically ask people not to treat these signs as the problems to fix, because polishing away surface signs while leaving unverified or invented content in place hides the real problem. So apply the full writing workflow, including checking claims and sources, rather than only removing tells. The banlist applies here too, but scrubbing tells is the smaller part of the job. Where a venue requires disclosure of AI assistance (Wikipedia, many schools, journals and publishers), cleaner prose doesn't change that obligation; say so when relevant.
 
 ## Wikipedia-specific notes
 
@@ -334,6 +382,8 @@ Use these only when the work involves Wikipedia.
 
 This skill adapts "Wikipedia:Signs of AI writing" (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), an advice page written by WikiProject AI Cleanup and other Wikipedia contributors (history: https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history), licensed under the Creative Commons Attribution-ShareAlike 4.0 International license.
 
-Changes made: the text is condensed and reworded, the material is reorganized into review and writing workflows for use as an agent skill, and all illustrative examples are original rather than drawn from Wikipedia edits. The grep pattern and ISBN snippet are additions. It reflects the page as it stood in October 2026; the original is updated often, so check it for newer patterns.
+Changes made: the text is condensed and reworded, the material is reorganized into review and writing workflows for use as an agent skill, and all illustrative examples are original rather than drawn from Wikipedia edits. The grep pattern, ISBN snippet and checker script are additions. It reflects the page as it stood in October 2026; the original is updated often, so check it for newer patterns.
+
+The banlist in `references/banlist.md`, the strict rules above and the "Claude's idiolect" section adapt "Claudisms: a living banlist of AI-writing tells" (https://claudisms.ai), released into the public domain under CC0 1.0. Its entries are regrouped by family, merged with the Wikipedia-derived writing rules, given rule ids and lightly reworded. It reflects the list as it stood in December 2026.
 
 This adaptation is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
